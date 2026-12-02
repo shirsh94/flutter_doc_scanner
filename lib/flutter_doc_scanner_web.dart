@@ -25,13 +25,21 @@ class FlutterDocScannerWeb extends FlutterDocScannerPlatform {
   }
 
   @override
-  Future<String?> getScanDocuments([int page = 4]) async {
+  Future<String?> getScanDocuments([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) async {
     final data = html.window.navigator.userAgent;
     return data;
   }
 
   @override
-  Future<String?> getScanDocumentsUri([int page = 4]) async {
+  Future<String?> getScanDocumentsUri([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) async {
     final data = html.window.navigator.userAgent;
     return data;
   }
