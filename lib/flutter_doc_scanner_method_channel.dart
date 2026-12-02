@@ -9,6 +9,18 @@ class MethodChannelFlutterDocScanner extends FlutterDocScannerPlatform {
   @visibleForTesting
   final methodChannel = const MethodChannel('flutter_doc_scanner');
 
+  Map<String, dynamic> _buildArgs(
+    int page,
+    DocumentScannerMode scannerMode,
+    bool galleryImportAllowed,
+  ) {
+    return {
+      'page': page,
+      'scannerMode': scannerMode.name,
+      'galleryImportAllowed': galleryImportAllowed,
+    };
+  }
+
   @override
   Future<String?> getPlatformVersion() async {
     final version =
@@ -17,38 +29,62 @@ class MethodChannelFlutterDocScanner extends FlutterDocScannerPlatform {
   }
 
   @override
-  Future<dynamic> getScanDocuments([int page = 4]) async {
+  Future<dynamic> getScanDocuments([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) async {
     final data = await methodChannel.invokeMethod<dynamic>(
       'getScanDocuments',
-      {'page': page},
+      _buildArgs(page, scannerMode, galleryImportAllowed),
     );
     return data;
   }
 
   @override
-  Future<dynamic> getScannedDocumentAsImages([int page = 4]) async {
+  Future<dynamic> getScannedDocumentAsImages([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) async {
     final data = await methodChannel.invokeMethod<dynamic>(
       'getScannedDocumentAsImages',
-      {'page': page},
+      _buildArgs(page, scannerMode, galleryImportAllowed),
     );
     return data;
   }
 
   @override
-  Future<dynamic> getScannedDocumentAsPdf([int page = 4]) async {
+  Future<dynamic> getScannedDocumentAsPdf([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) async {
     final data = await methodChannel.invokeMethod<dynamic>(
       'getScannedDocumentAsPdf',
-      {'page': page},
+      _buildArgs(page, scannerMode, galleryImportAllowed),
     );
     return data;
   }
 
   @override
-  Future<dynamic> getScanDocumentsUri([int page = 4]) async {
+  Future<dynamic> getScanDocumentsUri([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) async {
     final data = await methodChannel.invokeMethod<dynamic>(
       'getScanDocumentsUri',
-      {'page': page},
+      _buildArgs(page, scannerMode, galleryImportAllowed),
     );
     return data;
+  }
+
+  @override
+  Future<dynamic> retrieveLostData() async {
+    if (defaultTargetPlatform != TargetPlatform.android) {
+      return null;
+    }
+    return methodChannel.invokeMethod<dynamic>('retrieveLostData');
   }
 }

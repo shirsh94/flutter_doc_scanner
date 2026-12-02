@@ -11,17 +11,39 @@ class MockFlutterDocScannerPlatform
   Future<String?> getPlatformVersion() => Future.value('42');
 
   @override
-  Future<String?> getScanDocuments([int page = 4]) => Future.value();
-
-  @override
-  Future<String?> getScannedDocumentAsImages([int page = 4]) =>
+  Future<dynamic> getScanDocuments([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) =>
       Future.value();
 
   @override
-  Future<String?> getScannedDocumentAsPdf([int page = 4]) => Future.value();
+  Future<dynamic> getScannedDocumentAsImages([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) =>
+      Future.value();
 
   @override
-  Future<String?> getScanDocumentsUri([int page = 4]) => Future.value();
+  Future<dynamic> getScannedDocumentAsPdf([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) =>
+      Future.value();
+
+  @override
+  Future<dynamic> getScanDocumentsUri([
+    int page = 4,
+    DocumentScannerMode scannerMode = DocumentScannerMode.baseWithFilter,
+    bool galleryImportAllowed = true,
+  ]) =>
+      Future.value();
+
+  @override
+  Future<dynamic> retrieveLostData() => Future.value();
 }
 
 void main() {
